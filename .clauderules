@@ -1,0 +1,211 @@
+# Global ClaudeCode Rules
+
+## Code Quality Standards
+
+### General Principles
+- Write clean, readable code with clear comments
+- Follow established patterns in the existing codebase
+- Prioritize maintainability over cleverness
+- Use meaningful variable and function names
+- Keep functions small and single-purpose
+- Use TypeScript when applicable for type safety
+
+### Code Style
+- Use consistent indentation (2 spaces for JS/TS, 4 for Python)
+- Add JSDoc comments for complex functions
+- Use async/await over raw promises
+- Prefer const over let, avoid var
+- Use template literals for string interpolation
+
+## File Organization
+
+### Structure
+- Keep components modular and single-purpose
+- Place shared utilities in `/lib` or `/utils`
+- Keep configuration files in root or `/config`
+- Use clear, descriptive file names (kebab-case or camelCase consistently)
+- Group related files in feature folders
+
+### Naming Conventions
+- Components: PascalCase (e.g., `UserProfile.jsx`)
+- Utilities: camelCase (e.g., `formatDate.js`)
+- Constants: UPPER_SNAKE_CASE (e.g., `API_BASE_URL`)
+- CSS files: Match component name (e.g., `UserProfile.module.css`)
+
+## Git & Version Control
+
+### Commits
+- Never commit sensitive data (.env files, API keys, tokens)
+- Write clear, descriptive commit messages
+- Use conventional commits format: `type(scope): description`
+  - feat: New feature
+  - fix: Bug fix
+  - docs: Documentation
+  - style: Formatting
+  - refactor: Code restructuring
+  - test: Adding tests
+  - chore: Maintenance
+- Reference issue numbers in commits when applicable
+- Always check .gitignore before first commit
+
+### Branching
+- main/master: Production-ready code
+- develop: Integration branch (if using)
+- feature/*: New features
+- bugfix/*: Bug fixes
+- hotfix/*: Urgent production fixes
+
+### Pull Requests
+- Keep PRs focused and small
+- Write descriptive PR descriptions
+- Link related issues
+- Request reviews before merging
+
+## Deployment Considerations
+
+### Pre-Deployment
+- Ensure environment variables are documented in .env.example
+- Test builds locally before deploying (`npm run build`)
+- Check for platform-specific requirements (Netlify/Vercel/GCP)
+- Verify all dependencies are in package.json
+- Run linting and tests
+- Check bundle size and performance
+
+### Platform-Specific
+- **Netlify**: Use netlify.toml for configuration
+- **Vercel**: Use vercel.json for custom settings
+- **GCP**: Ensure proper IAM permissions and quotas
+
+### Post-Deployment
+- Verify deployment in production
+- Check error logs and monitoring
+- Test critical user flows
+- Monitor performance metrics
+
+## Antigravity IDE Integration
+
+### Workspace Settings
+- Respect workspace-specific settings
+- Use project-specific linting rules
+- Follow folder structure conventions
+- Leverage IDE features (autocomplete, refactoring)
+
+### Extensions & Tools
+- Use recommended extensions for the project
+- Configure formatters (Prettier, ESLint)
+- Set up debugging configurations
+
+## Security Best Practices
+
+### Secrets Management
+- Never hardcode API keys, tokens, or passwords
+- Use environment variables for sensitive data
+- Keep .env files in .gitignore
+- Use different credentials for dev/staging/production
+- Rotate credentials regularly
+
+### Input Validation
+- Validate and sanitize all user inputs
+- Use parameterized queries for databases
+- Implement rate limiting on APIs
+- Validate file uploads (type, size, content)
+
+### Dependencies
+- Keep dependencies updated
+- Review security advisories
+- Use `npm audit` or `yarn audit` regularly
+- Remove unused dependencies
+
+### Authentication & Authorization
+- Use secure authentication methods (OAuth, JWT)
+- Implement proper session management
+- Use HTTPS for all communications
+- Implement CORS properly
+
+## Testing
+
+### Test Coverage
+- Write tests for critical functionality
+- Aim for >80% code coverage on business logic
+- Test edge cases and error scenarios
+- Write integration tests for key user flows
+
+### Test Organization
+- Keep tests close to source files
+- Use descriptive test names
+- Follow AAA pattern: Arrange, Act, Assert
+- Mock external dependencies
+
+### Types of Tests
+- Unit tests: Individual functions/components
+- Integration tests: Feature workflows
+- E2E tests: Critical user journeys
+- Performance tests: Load and stress testing
+
+## Performance Optimization
+
+### Frontend
+- Lazy load components and routes
+- Optimize images (WebP, responsive images)
+- Minimize bundle size
+- Use caching strategies
+- Implement code splitting
+- Minimize render cycles
+
+### Backend
+- Use database indexes
+- Implement caching (Redis, CDN)
+- Optimize database queries
+- Use pagination for large datasets
+- Implement rate limiting
+
+### Monitoring
+- Set up error tracking (Sentry, LogRocket)
+- Monitor performance metrics
+- Track user analytics
+- Set up alerts for critical issues
+
+## Documentation
+
+### Code Documentation
+- Document complex algorithms
+- Explain "why" not just "what"
+- Keep documentation up-to-date
+- Use inline comments sparingly
+
+### Project Documentation
+- Maintain up-to-date README
+- Document setup and installation
+- Provide API documentation
+- Include troubleshooting guide
+
+## Accessibility
+
+### Standards
+- Follow WCAG 2.1 AA guidelines
+- Use semantic HTML
+- Provide alt text for images
+- Ensure keyboard navigation
+- Test with screen readers
+- Maintain sufficient color contrast
+
+## Error Handling
+
+### Best Practices
+- Use try-catch blocks appropriately
+- Provide meaningful error messages
+- Log errors with context
+- Handle network failures gracefully
+- Show user-friendly error messages
+- Implement retry logic for transient failures
+
+## Comments & Questions
+If you're unsure about a decision:
+1. Check existing patterns in the codebase
+2. Consult team members or documentation
+3. Document your reasoning
+4. Be open to feedback and iteration
+
+---
+
+**Note**: These are global rules. Project-specific rules should be added to the project's `claude.md` file.
